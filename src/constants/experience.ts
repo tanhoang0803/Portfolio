@@ -4,7 +4,7 @@ interface Job {
   company: string;
   place: string;
   summary: string;
-  highlights?: string[];
+  highlights?: { title: string; text: string }[];
 }
 
 export const EXPERIENCE: Job[] = [
@@ -16,12 +16,30 @@ export const EXPERIENCE: Job[] = [
     summary:
       "I support and maintain the internal C# and SQL Server systems that a national meat producer runs on, and built its export website. I was given that project during probation and became a permanent employee in May 2026.",
     highlights: [
-      "Export website (Apr – Dec 2026): developed the five-language Next.js site, its staff CMS and the quote-request workflow, now live on the company's domain.",
-      "Pig weighing: support the system that takes weights from the weighbridge, grades each intake, calculates prices and prints supplier payment vouchers.",
-      "Fresh meat and produce: maintain ordering, approval and stock reporting for the sales counters, including Excel exports and data from the company's ERP.",
-      "Order processing: support the tool that turns supermarket purchase orders, received as PDF and Excel files, into structured orders.",
-      "Shareholder meetings: support the software that registers shareholders and proxies, records ballots and reports the results.",
-      "Documentation: wrote 80 pages of technical guides for two of these systems, covering how they work and what to improve, so new team members can get up to speed faster.",
+      {
+        title: "Export website, Apr – Dec 2026",
+        text: "Developed the five-language Next.js site, its staff CMS and the quote-request workflow, now live on the company's domain.",
+      },
+      {
+        title: "Technical documentation",
+        text: "Wrote 80 pages of guides for two of these systems, covering how they work and what to improve, so new team members can get up to speed faster.",
+      },
+      {
+        title: "Pig weighing",
+        text: "Support the system that takes weights from the weighbridge, grades each intake, calculates prices and prints supplier payment vouchers.",
+      },
+      {
+        title: "Fresh meat and produce",
+        text: "Maintain ordering, approval and stock reporting for the sales counters, including Excel exports and data from the company's ERP.",
+      },
+      {
+        title: "Order processing",
+        text: "Support the tool that turns supermarket purchase orders, received as PDF and Excel files, into structured orders.",
+      },
+      {
+        title: "Shareholder meetings",
+        text: "Support the software that registers shareholders and proxies, records ballots and reports the results.",
+      },
     ],
   },
   {

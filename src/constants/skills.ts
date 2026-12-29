@@ -18,12 +18,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: ["PostgreSQL", "SQL Server", "Supabase", "Redis", "Firebase", "EF Core", "Crystal Reports"],
   },
   {
-    category: "Infrastructure",
-    skills: ["Docker", "Nginx", "Linux", "GitHub Actions", "Vercel", "Render", "Railway", "GCP (basic)"],
-  },
-  {
-    category: "Testing",
-    skills: ["Jest", "Supertest", "Vitest"],
+    category: "Infrastructure and testing",
+    skills: ["Docker", "Nginx", "Linux", "GitHub Actions", "Vercel", "Render", "Railway", "GCP (basic)", "Jest", "Supertest", "Vitest"],
   },
   {
     category: "Integrations",

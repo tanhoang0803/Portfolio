@@ -71,9 +71,9 @@ export default function Header() {
         scrolled ? "border-[#1e3a5f]" : "border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto h-16 flex items-center justify-between">
+      <div className="mx-auto max-w-[77.5rem] h-16 flex lg:grid lg:grid-cols-12 lg:gap-x-8 items-center justify-between">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group" onClick={closeMenu}>
+        <a href="#" className="flex items-center gap-2 group lg:col-span-4" onClick={closeMenu}>
           <Image src="/TH.png" alt="TH" width={32} height={32} className="rounded shrink-0" />
           <span className="font-semibold text-white">
             Tan Hoang
@@ -81,7 +81,7 @@ export default function Header() {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex lg:col-span-5 items-center gap-6">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -94,7 +94,7 @@ export default function Header() {
         </nav>
 
         {/* Desktop Social + CTA */}
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden lg:flex lg:col-span-3 items-center justify-end gap-1">
           <ThemeToggle />
           {SOCIAL_LINKS.map((s) => {
             const Icon = ICON_MAP[s.icon];
@@ -105,7 +105,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="w-9 h-11 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+                className="w-9 h-11 hidden xl:flex items-center justify-center text-slate-300 hover:text-white transition-colors"
               >
                 <Icon size={18} />
               </a>
@@ -113,7 +113,7 @@ export default function Header() {
           })}
           <a
             href="#contact"
-            className="ml-3 px-4 py-2 text-sm font-semibold rounded bg-white text-[#0f172a] hover:bg-slate-200 transition-colors"
+            className="ml-3 px-4 py-2 whitespace-nowrap text-sm font-semibold rounded bg-white text-[#0f172a] hover:bg-slate-200 transition-colors"
           >
             Hire me
           </a>
