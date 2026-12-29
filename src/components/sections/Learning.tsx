@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { CheckCircle2, Circle } from "lucide-react";
+import Section from "@/components/ui/Section";
 
 const INITIAL_FOCUS = [
   { topic: "DSA - JavaScript", done: false },
@@ -64,66 +65,60 @@ export default function Learning() {
     localStorage.setItem("learning-focus", JSON.stringify(sorted));
   }
 
-  const linkClass =
-    "py-2 font-medium text-accent underline decoration-1 underline-offset-4 hover:decoration-2";
-
   return (
-    <section id="learning" className="py-20 lg:py-28 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">What I&apos;m learning</h2>
+    <Section
+      id="learning"
+      title="What I'm learning"
+      aside={
+        <p className="leading-relaxed text-muted">
+          Every senior engineer was once a junior who kept learning, shipping, and
+          asking the hard questions.
+        </p>
+      }
+    >
+      <ul className="-mt-2.5 grid sm:grid-cols-2 gap-x-8">
+        {focus.map(({ topic, done }) => (
+          <li key={topic}>
+            <button
+              onClick={() => toggle(topic)}
+              aria-pressed={done}
+              className="flex items-start gap-3 w-full min-h-11 py-2.5 text-left cursor-pointer group"
+            >
+              {done ? (
+                <CheckCircle2 size={18} className="text-accent shrink-0 mt-0.5" aria-hidden="true" />
+              ) : (
+                <Circle size={18} className="text-muted shrink-0 mt-0.5 group-hover:text-accent transition-colors" aria-hidden="true" />
+              )}
+              <span className={done ? "text-muted" : ""}>{topic}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
 
-        <div className="mt-10 grid md:grid-cols-2 gap-x-16 gap-y-12">
-          <ul>
-            {focus.map(({ topic, done }) => (
-              <li key={topic}>
-                <button
-                  onClick={() => toggle(topic)}
-                  aria-pressed={done}
-                  className="flex items-start gap-3 w-full min-h-11 py-2.5 text-left cursor-pointer group"
-                >
-                  {done ? (
-                    <CheckCircle2 size={18} className="text-accent shrink-0 mt-0.5" aria-hidden="true" />
-                  ) : (
-                    <Circle size={18} className="text-muted shrink-0 mt-0.5 group-hover:text-accent transition-colors" aria-hidden="true" />
-                  )}
-                  <span className={done ? "text-muted" : ""}>{topic}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-
-          <div>
-            <h3 className="text-lg font-bold">Where I study</h3>
-            <ul className="mt-4 space-y-6">
-              {LEARNING_RESOURCES.map(({ label, href, note, subLinks }) => (
-                <li key={label}>
-                  {href ? (
-                    <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      {label}
-                    </a>
-                  ) : (
-                    <p className="font-medium">{label}</p>
-                  )}
-                  <p className="text-muted mt-1">{note}</p>
-                  {subLinks && (
-                    <div className="mt-1 flex flex-wrap gap-x-6">
-                      {subLinks.map((s) => (
-                        <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                          {s.label}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-10 pt-6 border-t border-border text-muted leading-relaxed">
-              Every senior engineer was once a junior who kept learning, shipping,
-              and asking the hard questions.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <h3 className="mt-12 text-xl font-bold tracking-tight">Where I study</h3>
+      <ul className="mt-5 grid sm:grid-cols-2 gap-x-8 gap-y-8">
+        {LEARNING_RESOURCES.map(({ label, href, note, subLinks }) => (
+          <li key={label} className={subLinks ? "sm:row-span-2" : undefined}>
+            {href ? (
+              <a href={href} target="_blank" rel="noopener noreferrer" className="link">
+                {label}
+              </a>
+            ) : (
+              <p className="font-semibold">{label}</p>
+            )}
+            <p className="mt-1 text-muted">{note}</p>
+            {subLinks && (
+              <div className="mt-2 flex flex-wrap gap-x-6">
+                {subLinks.map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="link py-2">
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

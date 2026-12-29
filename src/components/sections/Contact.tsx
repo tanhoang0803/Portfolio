@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
+import Section from "@/components/ui/Section";
 import { SOCIAL_LINKS } from "@/constants/social";
 
 const INPUT_CLASS =
-  "w-full px-3 py-2.5 rounded border border-border bg-background text-base text-foreground placeholder:text-muted hover:border-muted transition-colors";
+  "w-full px-3 py-2.5 rounded border border-border bg-surface text-base text-foreground placeholder:text-muted hover:border-muted transition-colors";
 const LABEL_CLASS = "block text-sm font-medium mb-1.5";
 
 type FormState = "idle" | "loading" | "success" | "error";
@@ -43,37 +44,28 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 lg:py-28 px-4 sm:px-6 bg-surface">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
-          <div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Get in touch</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted max-w-[45ch]">
-              I&apos;m open to full-time and freelance roles. Send a message here or
-              email me directly.
-            </p>
-            <a
-              href="mailto:hoangquoctan.1996@gmail.com"
-              className="mt-6 inline-block py-2 text-lg font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2 break-all"
-            >
-              hoangquoctan.1996@gmail.com
-            </a>
-            <div className="mt-4 flex flex-wrap gap-x-6">
-              {SOCIAL_LINKS.map(({ label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="py-2.5 underline decoration-1 underline-offset-4 hover:decoration-2"
-                >
-                  {label}
-                </a>
-              ))}
-            </div>
+    <Section
+      id="contact"
+      title="Get in touch"
+      aside={
+        <>
+          <p className="leading-relaxed text-muted">
+            I&apos;m open to full-time and freelance roles. Send a message here or
+            email me directly.
+          </p>
+          <a href="mailto:hoangquoctan.1996@gmail.com" className="link mt-4 inline-block py-2 break-all">
+            hoangquoctan.1996@gmail.com
+          </a>
+          <div className="flex flex-wrap gap-x-6">
+            {SOCIAL_LINKS.map(({ label, href }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="link py-2">
+                {label}
+              </a>
+            ))}
           </div>
-
-          <div>
+        </>
+      }
+    >
             {state === "success" ? (
               <div role="status" className="flex flex-col items-start gap-3">
                 <CheckCircle2 size={32} className="text-accent" aria-hidden="true" />
@@ -89,8 +81,8 @@ export default function Contact() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
                   <div>
                     <label htmlFor="name" className={LABEL_CLASS}>
                       Name
@@ -169,9 +161,6 @@ export default function Contact() {
                 </button>
               </form>
             )}
-          </div>
-        </div>
-      </div>
-    </section>
+    </Section>
   );
 }

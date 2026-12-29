@@ -6,7 +6,7 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   featured: boolean;
-  notes?: string[];
+  notes?: { title: string; text: string }[];
   image?: { src: string; alt: string };
 }
 
