@@ -14,9 +14,4 @@ export const SOCIAL_LINKS = [
     href: "https://leetcode.com/u/tanhoang0803/",
     icon: "code",
   },
-  {
-    label: "ITViec",
-    href: "https://itviec.com/profile-cv",
-    icon: "briefcase",
-  },
 ] as const;

@@ -2,36 +2,22 @@ import type { Project } from "@/types";
 
 export const PROJECTS: Project[] = [
   {
-    id: "telemedicine",
-    icon: "Stethoscope",
-    title: "Telemedicine Booking Platform",
+    id: "vissan-export",
+    title: "VISSAN Export",
     description:
-      "A full-stack mini telemedicine platform with appointment booking, doctor listings, and multi-language support. Built with Next.js App Router, TypeScript, and Stripe payments.",
-    techTags: ["Next.js", "TypeScript", "Stripe", "Tailwind CSS", "i18n"],
-    liveUrl: "https://telemedicine-booking-platform-mini.vercel.app/en",
-    githubUrl: "",
-    featured: true,
-  },
-  {
-    id: "recipe-finder",
-    icon: "UtensilsCrossed",
-    title: "Recipe Finder & Meal Planner",
-    description:
-      "Smart recipe discovery app with AI-powered meal planning. Search by ingredients, save favourites, and auto-generate weekly plans powered by OpenAI.",
-    techTags: ["React", "OpenAI", "Node.js", "REST API", "Tailwind CSS"],
-    liveUrl: "https://recipe-finder-meal-planner-jet.vercel.app/",
-    githubUrl: "",
-    featured: true,
-  },
-  {
-    id: "smart-fleet",
-    icon: "Cpu",
-    title: "Smart Fleet Predictive IoT Engine",
-    description:
-      "Enterprise-grade IoT logistics engine with predictive maintenance, real-time fleet tracking, and anomaly detection. Designed for scalable infrastructure deployment.",
-    techTags: ["Node.js", "IoT", "Docker", "PostgreSQL", "Redis", "GitHub Actions"],
-    liveUrl: "",
-    githubUrl: "https://github.com/tanhoang0803/Smart-Fleet-Predictive-IoT-Logistics-Engine",
+      "The export website for VISSAN, a Vietnamese meat producer founded in 1970. International buyers browse the catalogue in five languages and send quote requests straight to the export team.",
+    notes: [
+      "All 237 products come from a spreadsheet. Staff edit a cell and the site updates within about a minute, with no redeploy.",
+      "The interface runs in Vietnamese, English, Chinese, Japanese and Korean.",
+      "Staff manage banners, news, promotions and export pages from an admin CMS I built for them.",
+      "Quote requests are saved to a database, and staff follow each one from enquiry to order and invoice.",
+    ],
+    techTags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Google Sheets API", "Contentful"],
+    liveUrl: "https://export.vissan.com.vn/export",
+    image: {
+      src: "/projects/vissan-export.jpg",
+      alt: "VISSAN export page in English, with buttons to browse the export catalogue and request a quote",
+    },
     featured: true,
   },
 ];

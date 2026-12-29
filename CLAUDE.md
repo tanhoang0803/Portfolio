@@ -91,9 +91,7 @@ Portfolio_Resume/
 - **Live Site:** https://tanqhoang-portfolio.vercel.app
 - **GitHub Repo:** https://github.com/tanhoang0803/Portfolio
 - Learning Space: https://tanhoang0803.github.io/Fash-Cards-for-my-Life/
-- Project 1 (Telemedicine): https://telemedicine-booking-platform-mini.vercel.app/en
-- Project 2 (Recipe Finder): https://recipe-finder-meal-planner-jet.vercel.app/
-- Project 3 (IoT Logistics): https://github.com/tanhoang0803/Smart-Fleet-Predictive-IoT-Logistics-Engine
+- Project (VISSAN Export): https://export.vissan.com.vn/export (private repo, do not link the source)
 - GitHub: https://github.com/tanhoang0803
 - LinkedIn: https://www.linkedin.com/in/tanqhoang080396/
 - LeetCode: https://leetcode.com/u/tanhoang0803/

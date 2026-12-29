@@ -6,14 +6,13 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   featured: boolean;
-  icon?: string;
+  notes?: string[];
+  image?: { src: string; alt: string };
 }
 
 export interface SkillCategory {
   category: string;
-  icon: string;
   skills: string[];
-  level: number;
 }
 
 export interface NavLink {
