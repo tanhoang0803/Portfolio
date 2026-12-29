@@ -22,7 +22,8 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    await resend.emails.send({
+    // The SDK reports failures in `error` rather than throwing
+    const { error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
       to: TO_EMAIL,
       replyTo: email,
@@ -40,6 +41,9 @@ export async function POST(req: NextRequest) {
         </div>
       `,
     });
+    if (error) {
+      return NextResponse.json({ error: "Failed to send message" }, { status: 502 });
+    }
 
     return NextResponse.json({ success: true });
   } catch {

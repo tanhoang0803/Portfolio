@@ -26,18 +26,12 @@ interface ContentfulProjectFields {
 
 type ProjectSkeleton = EntrySkeletonType<ContentfulProjectFields, typeof CONTENT_TYPE>;
 
-const PROJECT_ICONS: Record<string, string> = {
-  "telemedicine-booking-platform": "Stethoscope",
-  "recipe-finder-and-meal-planner": "UtensilsCrossed",
-  "smart-fleet-predictive-iot-engine": "Cpu",
-};
-
-// Static tech tags fallback — mirrors Contentful techTags field
-const TECH_TAGS: Record<string, string[]> = {
-  "telemedicine-booking-platform": ["Next.js", "TypeScript", "Stripe", "Tailwind CSS", "i18n", "MongoDB", "Resend", "Daily.co", "Contentful", "GitHub Actions", "Vercel"],
-  "recipe-finder-and-meal-planner": ["Render", "Vercel", "React", "Redux", "Node.js", "Express", "Supabase", "Redis", "Docker", "GitHub Actions"],
-  "smart-fleet-predictive-iot-engine": ["React", "Redux", "Firebase", "Tailwind", "Vite", "Spoonacular", "Groq", "GitHub Actions", "Node.js", "REST API"],
-};
+// Still published in Contentful, but no longer shown on the site
+const RETIRED_SLUGS = new Set([
+  "telemedicine-booking-platform",
+  "recipe-finder-and-meal-planner",
+  "smart-fleet-predictive-iot-engine",
+]);
 
 export async function getProjects(): Promise<Project[]> {
   const client = getClient();
@@ -48,23 +42,21 @@ export async function getProjects(): Promise<Project[]> {
       content_type: CONTENT_TYPE,
     });
 
-    return entries.items.map((item) => ({
-      id: item.sys.id,
-      title: item.fields.title,
-      description: item.fields.description
-        ? documentToPlainTextString(item.fields.description as Document).trim()
-        : "",
-      techTags: (() => {
-        const tags = (item.fields as Record<string, unknown>).techTags;
-        return Array.isArray(tags) && tags.length > 0
-          ? (tags as string[])
-          : (TECH_TAGS[item.fields.slug] ?? []);
-      })(),
-      liveUrl: item.fields.liveUrl ?? "",
-      githubUrl: item.fields.gitHubUrl ?? "",
-      featured: item.fields.featured ?? false,
-      icon: PROJECT_ICONS[item.fields.slug] ?? "ExternalLink",
-    }));
+    const fromCms = entries.items
+      .filter((item) => !RETIRED_SLUGS.has(item.fields.slug))
+      .map((item) => ({
+        id: item.sys.id,
+        title: item.fields.title,
+        description: item.fields.description
+          ? documentToPlainTextString(item.fields.description as Document).trim()
+          : "",
+        techTags: (item.fields.techTags as string[] | undefined) ?? [],
+        liveUrl: item.fields.liveUrl ?? "",
+        githubUrl: item.fields.gitHubUrl ?? "",
+        featured: false,
+      }));
+
+    return [...PROJECTS, ...fromCms];
   } catch {
     return PROJECTS;
   }

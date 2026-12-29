@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Briefcase, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { NAV_LINKS } from "@/constants/navigation";
 import { SOCIAL_LINKS } from "@/constants/social";
@@ -35,19 +35,18 @@ const ICON_MAP = {
   github: GitHubIcon,
   linkedin: LinkedInIcon,
   code: LeetCodeIcon,
-  briefcase: Briefcase,
 } as const;
 
 function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  if (!mounted) return <div className="w-8 h-8" />;
+  if (!mounted) return <div className="w-11 h-11" />;
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       aria-label="Toggle theme"
-      className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-[#06b6d4] hover:bg-[#06b6d4]/10 transition-colors"
+      className="w-11 h-11 flex items-center justify-center rounded text-slate-300 hover:text-white transition-colors"
     >
       {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
     </button>
@@ -68,28 +67,26 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#0f172a]/95 backdrop-blur-md border-b border-[#1e3a5f]"
-          : "bg-[#0f172a]"
+      className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 bg-[#0f172a] border-b transition-colors ${
+        scrolled ? "border-[#1e3a5f]" : "border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto h-16 flex items-center justify-between">
         {/* Logo */}
         <a href="#" className="flex items-center gap-2 group" onClick={closeMenu}>
-          <Image src="/TH.png" alt="TH" width={32} height={32} className="rounded-xl shrink-0" />
-          <span className="font-semibold text-foreground text-sm tracking-wide">
+          <Image src="/TH.png" alt="TH" width={32} height={32} className="rounded shrink-0" />
+          <span className="font-semibold text-white">
             Tan Hoang
           </span>
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-7">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-gray-400 hover:text-[#06b6d4] transition-colors duration-200"
+              className="text-sm text-slate-300 hover:text-white transition-colors"
             >
               {link.label}
             </a>
@@ -97,7 +94,7 @@ export default function Header() {
         </nav>
 
         {/* Desktop Social + CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-1">
           <ThemeToggle />
           {SOCIAL_LINKS.map((s) => {
             const Icon = ICON_MAP[s.icon];
@@ -108,7 +105,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="text-gray-500 hover:text-[#06b6d4] transition-colors"
+                className="w-9 h-11 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
               >
                 <Icon size={18} />
               </a>
@@ -116,15 +113,15 @@ export default function Header() {
           })}
           <a
             href="#contact"
-            className="ml-2 px-4 py-1.5 text-sm rounded-md bg-[#06b6d4]/10 border border-[#06b6d4]/40 text-[#06b6d4] hover:bg-[#06b6d4]/20 transition-colors"
+            className="ml-3 px-4 py-2 text-sm font-semibold rounded bg-white text-[#0f172a] hover:bg-slate-200 transition-colors"
           >
-            Hire Me
+            Hire me
           </a>
         </div>
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden text-gray-400 hover:text-white transition-colors"
+          className="lg:hidden w-11 h-11 -mr-2 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
           onClick={() => setMenuOpen((o) => !o)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
@@ -135,18 +132,18 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden bg-surface border-t border-border px-4 py-4 flex flex-col gap-4">
+        <div className="lg:hidden bg-[#0f172a] border-t border-[#1e3a5f] py-3 flex flex-col">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className="text-gray-300 hover:text-[#06b6d4] transition-colors text-sm py-1"
+              className="text-slate-200 hover:text-white transition-colors py-2.5"
             >
               {link.label}
             </a>
           ))}
-          <div className="flex items-center gap-4 pt-2 border-t border-border">
+          <div className="flex items-center gap-2 mt-2 pt-2 border-t border-[#1e3a5f]">
             <ThemeToggle />
             {SOCIAL_LINKS.map((s) => {
               const Icon = ICON_MAP[s.icon];
@@ -157,7 +154,7 @@ export default function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="text-gray-500 hover:text-[#06b6d4] transition-colors"
+                  className="w-9 h-11 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
                 >
                   <Icon size={18} />
                 </a>

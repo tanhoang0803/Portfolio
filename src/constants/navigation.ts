@@ -1,7 +1,8 @@
 export const NAV_LINKS = [
-  { label: "About Me", href: "#about" },
-  { label: "Learning Space", href: "#learning" },
   { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Learning", href: "#learning" },
   { label: "Contact", href: "#contact" },
 ] as const;

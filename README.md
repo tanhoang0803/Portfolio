@@ -88,9 +88,7 @@ It highlights my skills, learning journey, projects, and ambitions in enterprise
 
 | Project | Stack | Link |
 |---|---|---|
-| Telemedicine Booking Platform | Next.js, TypeScript, Stripe | [Live](https://telemedicine-booking-platform-mini.vercel.app/en) |
-| Recipe Finder & Meal Planner | React, OpenAI | [Live](https://recipe-finder-meal-planner-jet.vercel.app/) |
-| Smart Fleet Predictive IoT Engine | Node.js, IoT, Docker | [GitHub](https://github.com/tanhoang0803/Smart-Fleet-Predictive-IoT-Logistics-Engine) |
+| VISSAN Export | Next.js, TypeScript, Supabase, Google Sheets API | [Live](https://export.vissan.com.vn/export) |
 
 ---
 
