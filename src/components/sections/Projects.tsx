@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { getProjects } from "@/lib/contentful";
+import GlassLens from "@/components/effects/GlassLens";
 import Section from "@/components/ui/Section";
 import VissanDiagram from "./VissanDiagram";
 
@@ -13,15 +14,19 @@ export default async function Projects() {
         {projects.map((project) => (
           <article key={project.id}>
             {project.image && (
-              <Image
-                src={project.image.src}
-                alt={project.image.alt}
-                width={1440}
-                height={900}
-                sizes="(min-width: 1024px) 816px, 100vw"
-                className="mb-8 w-full rounded border border-border"
-                style={{ height: "auto" }}
-              />
+              <div className="mb-8">
+                <GlassLens>
+                  <Image
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    width={1440}
+                    height={900}
+                    sizes="(min-width: 1024px) 816px, 100vw"
+                    className="w-full rounded border border-border"
+                    style={{ height: "auto" }}
+                  />
+                </GlassLens>
+              </div>
             )}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h3 className="text-2xl font-bold tracking-tight">{project.title}</h3>

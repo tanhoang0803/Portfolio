@@ -2,10 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X, Sun, Moon } from "lucide-react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTheme } from "next-themes";
 import { NAV_LINKS } from "@/constants/navigation";
 import { SOCIAL_LINKS } from "@/constants/social";
 import Image from "next/image";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 function GitHubIcon({ size = 18 }: { size?: number }) {
   return (
@@ -56,6 +61,23 @@ function ThemeToggle() {
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+
+  useGSAP(() => {
+    const sections = gsap.utils.toArray<HTMLElement>("main section[id]");
+    const update = ({ progress }: ScrollTrigger) => {
+      const line = window.innerHeight * 0.3;
+      const current =
+        progress > 0.995
+          ? sections[sections.length - 1]
+          : sections.find((el) => {
+              const { top, bottom } = el.getBoundingClientRect();
+              return top <= line && bottom > line;
+            });
+      setActive(current ? `#${current.id}` : "");
+    };
+    ScrollTrigger.create({ start: 0, end: "max", onUpdate: update, onRefresh: update });
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -86,7 +108,8 @@ export default function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-slate-300 hover:text-white transition-colors"
+              aria-current={active === link.href ? "location" : undefined}
+              className="py-2 text-sm text-slate-300 hover:text-white transition-colors border-y-2 border-transparent aria-[current]:text-white aria-[current]:border-b-white"
             >
               {link.label}
             </a>
@@ -138,7 +161,8 @@ export default function Header() {
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className="text-slate-200 hover:text-white transition-colors py-2.5"
+              aria-current={active === link.href ? "location" : undefined}
+              className="text-slate-200 hover:text-white transition-colors py-2.5 aria-[current]:font-semibold aria-[current]:text-white"
             >
               {link.label}
             </a>
