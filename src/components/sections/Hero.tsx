@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Download } from "lucide-react";
+import HeroGradient from "@/components/effects/HeroGradient";
 
 const FACTS = [
   { label: "Now", value: "Software Developer at VISSAN" },
@@ -9,7 +10,8 @@ const FACTS = [
 
 export default function Hero() {
   return (
-    <section id="hero" className="on-blueprint bg-blueprint text-white pt-16 px-4 sm:px-6">
+    <section id="hero" className="on-blueprint relative isolate overflow-hidden bg-blueprint text-white pt-16 px-4 sm:px-6">
+      <HeroGradient />
       <div className="page-grid gap-y-8 items-center pt-12 pb-12 lg:pt-20 lg:pb-16">
         <div className="col-aside lg:order-last">
           <Image

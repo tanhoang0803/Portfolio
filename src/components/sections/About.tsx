@@ -1,8 +1,9 @@
+import LiquidLogo from "@/components/effects/LiquidLogo";
 import Section from "@/components/ui/Section";
 
 export default function About() {
   return (
-    <Section id="about" title="About me">
+    <Section id="about" title="About me" aside={<LiquidLogo />}>
       <div className="space-y-5 text-lg leading-relaxed max-w-[65ch]">
         <p>
           I&apos;m a software developer at VISSAN in Ho Chi Minh City. Before that I
